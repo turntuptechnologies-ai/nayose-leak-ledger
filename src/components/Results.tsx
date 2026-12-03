@@ -8,9 +8,7 @@ interface Props {
   byId: Map<string, SiteIncident>;
   vocab: Record<string, VocabEntry>;
   selectedCount: number;
-  weak: boolean;
   confirmedOnly: boolean;
-  onToggleWeak: () => void;
   onToggleConfirmedOnly: () => void;
 }
 
@@ -29,7 +27,7 @@ export function edgeReason(e: Edge, byId: Map<string, SiteIncident>): string {
 }
 
 export function Results(props: Props) {
-  const { result, byId, vocab, selectedCount, weak, confirmedOnly } = props;
+  const { result, byId, vocab, selectedCount, confirmedOnly } = props;
   const [showGraph, setShowGraph] = useState(false);
   const name = (id: string) => byId.get(id)?.service_name ?? id;
 
@@ -124,14 +122,11 @@ export function Results(props: Props) {
             同じ連絡先などが共通する漏洩どうしを線で結んでいます。線をたどって行き着けるサービスの情報は、すべて同じ人のものとしてまとめられます。
           </p>
           <Graph result={result} byId={byId} />
-          <div className="weak-row">
-            <button type="button" className="toggle" aria-pressed={weak} onClick={props.onToggleWeak}>
-              弱い手がかりも使う: {weak ? 'オン' : 'オフ'}
-            </button>
-            <span className="muted small">
-              氏名と住所、氏名と生年月日の一致は、別人の可能性が残る弱い手がかりです（図では破線）。オフにすると確実な手がかりだけで計算します。
-            </span>
-          </div>
+          {result.edges.some((e) => e.weak) && (
+            <p className="muted small">
+              破線は、氏名と住所、氏名と生年月日の一致だけでつながったものです。別人の可能性が残る弱い手がかりですが、最悪の場合としてまとめて計算しています。
+            </p>
+          )}
         </div>
       )}
     </section>

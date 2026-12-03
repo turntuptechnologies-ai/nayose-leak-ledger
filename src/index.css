@@ -376,15 +376,6 @@ h2 {
   margin: 0 auto;
   font-family: inherit;
 }
-.weak-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.weak-row .small {
-  flex: 1 1 240px;
-}
 
 .scenarios {
   list-style: none;

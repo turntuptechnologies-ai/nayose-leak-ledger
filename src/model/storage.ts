@@ -7,13 +7,12 @@ export interface Saved {
   labels: Labels;
   /** ラベル種別ごとに増やしたラベルの数（最低 1） */
   labelCounts: Record<string, number>;
-  weak: boolean;
   confirmedOnly: boolean;
 }
 
 const KEY = 'nayose-leak-ledger:v1';
 
-export const EMPTY: Saved = { v: 1, picked: [], labels: {}, labelCounts: {}, weak: true, confirmedOnly: false };
+export const EMPTY: Saved = { v: 1, picked: [], labels: {}, labelCounts: {}, confirmedOnly: false };
 
 export function load(): Saved {
   try {
@@ -26,7 +25,6 @@ export function load(): Saved {
       picked: Array.isArray(s.picked) ? s.picked.filter((x) => typeof x === 'string') : [],
       labels: s.labels && typeof s.labels === 'object' ? s.labels : {},
       labelCounts: s.labelCounts && typeof s.labelCounts === 'object' ? s.labelCounts : {},
-      weak: s.weak ?? true,
       confirmedOnly: s.confirmedOnly ?? false,
     };
   } catch {
