@@ -33,8 +33,8 @@ export default function App() {
     [saved.picked, byId],
   );
   const result = useMemo(
-    () => compute(selected, saved.labels, { weak: saved.weak, confirmedOnly: saved.confirmedOnly }),
-    [selected, saved.labels, saved.weak, saved.confirmedOnly],
+    () => compute(selected, saved.labels, { weak: true, confirmedOnly: saved.confirmedOnly }),
+    [selected, saved.labels, saved.confirmedOnly],
   );
 
   const update = (patch: Partial<Saved>) => setSaved((s) => ({ ...s, ...patch }));
@@ -85,9 +85,7 @@ export default function App() {
               byId={byId}
               vocab={data.vocab}
               selectedCount={selected.length}
-              weak={saved.weak}
               confirmedOnly={saved.confirmedOnly}
-              onToggleWeak={() => update({ weak: !saved.weak })}
               onToggleConfirmedOnly={() => update({ confirmedOnly: !saved.confirmedOnly })}
             />
             <Scenarios result={result} byId={byId} vocab={data.vocab} />
