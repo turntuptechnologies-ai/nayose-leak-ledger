@@ -38,6 +38,15 @@ pnpm build
 - `src/components/` 画面（Picker / Results / Graph / Scenarios）。
 - `fixtures/sample-incidents.json` 架空のサンプル。項目コードは leak-ledger の語彙と同じ。
 
+## 公開の流れ
+
+- `pages.yml` が、main への push・手動実行・leak-ledger からの `workflow_dispatch` で動く。
+- GitHub App（Secrets `LEDGER_APP_ID` / `LEDGER_APP_PRIVATE_KEY`）があれば、leak-ledger を読み取り専用で `ledger/` に checkout し、
+  `LEDGER_DIR=ledger pnpm data` で生成してから公開する。App が無い間と PR のビルドは架空のサンプルで作る（画面にその旨が出る）。
+- App に要る権限: Contents 読み取り（leak-ledger を読む）、Actions 読み書き（leak-ledger からこのリポジトリの `pages.yml` を起動する）。
+  App は両方のリポジトリに入れ、両方の Secrets に同じ値を置く。
+- `scripts/lib/ledger.ts` が leak-ledger の形から画面用の形に変換する。原文の引用・スナップショット・Issue 番号は出さない（`ledger.test.ts` で確認）。
+
 ## 計算の決まり
 
 - 2 つの事案が同じ突合キーを漏洩し、ラベルを見るキーなら利用者のラベルも同じとき、線を張る。強いキーでつながった組には弱いキーを重ねない。
