@@ -18,7 +18,7 @@ export function Scenarios({ result, byId, vocab }: { result: Result; byId: Map<s
   const name = (id: string) => byId.get(id)?.service_name ?? id;
   return (
     <section className="panel" aria-labelledby="scenarios-title">
-      <h2 id="scenarios-title">3. 想定される悪用</h2>
+      <h2 id="scenarios-title">想定される悪用</h2>
       {all.length === 0 ? (
         <p className="empty">今の組み合わせで成立する悪用のパターンはありません。</p>
       ) : (

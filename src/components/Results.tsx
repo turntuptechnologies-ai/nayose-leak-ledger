@@ -76,7 +76,7 @@ export function Results(props: Props) {
   return (
     <section className="panel" aria-labelledby="results-title">
       <div className="panel-head">
-        <h2 id="results-title">2. まとめて知られる情報</h2>
+        <h2 id="results-title">まとめて知られる情報</h2>
         <button type="button" className="toggle" aria-pressed={confirmedOnly} onClick={props.onToggleConfirmedOnly}>
           漏洩確認の項目だけで計算: {confirmedOnly ? 'オン' : 'オフ'}
         </button>
@@ -85,7 +85,7 @@ export function Results(props: Props) {
         <p className="muted small">「漏洩のおそれ」の項目も漏れたものとして、最悪の場合を計算しています。</p>
       )}
 
-      {selectedCount === 0 && <p className="empty">左からサービスを選ぶと、ここに結果が表示されます。</p>}
+      {selectedCount === 0 && <p className="empty">サービスを選ぶと、ここに結果が表示されます。</p>}
       {selectedCount > 0 && result.groups.length === 0 && (
         <p className="empty">選んだサービスの漏洩どうしは結びつきません。それぞれの情報は別々のままです。</p>
       )}
