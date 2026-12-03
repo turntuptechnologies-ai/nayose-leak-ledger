@@ -1,0 +1,22 @@
+{
+  "$comment": "突合キー。requires の項目をすべて両方の事案が漏洩していればつながる。label を持つキーは、利用者が付けた連絡先ラベルが同じときだけつながる（label_on は weak キーでラベルを見る項目）。strength=weak は確定的でない結びつきで、切り替えで外せる。強いキーでつながった組には弱いキーを重ねない。",
+  "keys": [
+    { "id": "email", "name": "メール", "requires": ["email"], "strength": "strong", "label": "email" },
+    { "id": "phone", "name": "電話", "requires": ["phone"], "strength": "strong", "label": "phone" },
+    { "id": "login_id", "name": "ログインID", "requires": ["login_id"], "strength": "strong", "label": "login_id" },
+    { "id": "card", "name": "カード", "requires": ["card_number_full"], "strength": "strong", "label": "card" },
+    { "id": "bank", "name": "口座", "requires": ["bank_account"], "strength": "strong", "label": "bank" },
+    { "id": "license", "name": "免許証番号", "requires": ["drivers_license_number"], "strength": "strong" },
+    { "id": "my_number", "name": "マイナンバー", "requires": ["my_number"], "strength": "strong" },
+    { "id": "name_birth", "name": "氏名+生年月日", "requires": ["name", "birth_date"], "strength": "weak" },
+    { "id": "name_address", "name": "氏名+住所", "requires": ["name", "address"], "strength": "weak", "label": "address" }
+  ],
+  "labels": {
+    "email": { "word": "メール", "style": "alpha" },
+    "phone": { "word": "電話", "style": "number" },
+    "login_id": { "word": "ログインID", "style": "alpha" },
+    "card": { "word": "カード", "style": "number" },
+    "bank": { "word": "口座", "style": "number" },
+    "address": { "word": "住所", "style": "number" }
+  }
+}
