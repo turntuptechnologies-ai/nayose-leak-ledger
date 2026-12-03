@@ -139,7 +139,9 @@ export function Picker({ incidents, vocab, saved, onChange }: Props) {
       {others.length ? (
         <ul className="incident-list">{others.map(card)}</ul>
       ) : (
-        <p className="empty">当てはまるサービスはありません。</p>
+        <p className="empty">
+          {incidents.length === 0 ? '公開できる事案はまだありません。' : '当てはまるサービスはありません。'}
+        </p>
       )}
       <p className="hint">
         最初は、すべて同じメールアドレス・電話番号で登録したものとして計算します。サービスごとに使い分けている場合は「+ 別のメール」などを押してください。実際のアドレスや番号は入力しません。

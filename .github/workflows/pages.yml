@@ -1,5 +1,9 @@
 name: Deploy to GitHub Pages
 
+# 公開のきっかけ:
+#   - main への push（画面の変更）
+#   - leak-ledger の main 更新（leak-ledger の Actions が GitHub App で workflow_dispatch を送る）
+#   - 手動実行
 on:
   push:
     branches: [main]
@@ -27,7 +31,35 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
       - run: pnpm test
+
+      # 公開するときだけ、GitHub App のトークンで private の leak-ledger を読み取り専用で取得する。
+      # App の資格情報が無い間と PR のビルドは、架空のサンプルで作る。
+      - id: ledger
+        env:
+          HAS_APP: ${{ secrets.LEDGER_APP_ID != '' && github.event_name != 'pull_request' }}
+        run: echo "enabled=$HAS_APP" >> "$GITHUB_OUTPUT"
+      - id: token
+        if: steps.ledger.outputs.enabled == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.LEDGER_APP_ID }}
+          private-key: ${{ secrets.LEDGER_APP_PRIVATE_KEY }}
+          repositories: leak-ledger
+          permission-contents: read
+      - if: steps.ledger.outputs.enabled == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/leak-ledger
+          token: ${{ steps.token.outputs.token }}
+          path: ledger
+          persist-credentials: false
+      - if: steps.ledger.outputs.enabled == 'true'
+        run: |
+          echo "LEDGER_DIR=$GITHUB_WORKSPACE/ledger" >> "$GITHUB_ENV"
+          echo "LEDGER_UPDATED_AT=$(git -C ledger log -1 --format=%cI)" >> "$GITHUB_ENV"
+
       - run: pnpm run data
+      # 生成したデータと private リポジトリの checkout は、ビルドの後に成果物へ混ざらないよう dist だけを上げる
       - run: pnpm run build
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
