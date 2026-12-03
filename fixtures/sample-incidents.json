@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-03T00:00:00Z",
+  "source": "sample",
+  "vocab": {
+    "name": {
+      "label": "氏名",
+      "category": "basic",
+      "risk": "normal"
+    },
+    "name_kana": {
+      "label": "氏名(カナ)",
+      "category": "basic",
+      "risk": "normal"
+    },
+    "address": {
+      "label": "住所",
+      "category": "basic",
+      "risk": "normal"
+    },
+    "postal_code": {
+      "label": "郵便番号",
+      "category": "basic",
+      "risk": "normal"
+    },
+    "birth_date": {
+      "label": "生年月日",
+      "category": "basic",
+      "risk": "normal"
+    },
+    "gender": {
+      "label": "性別",
+      "category": "basic",
+      "risk": "normal"
+    },
+    "phone": {
+      "label": "電話番号",
+      "category": "basic",
+      "risk": "normal"
+    },
+    "email": {
+      "label": "メールアドレス",
+      "category": "basic",
+      "risk": "normal"
+    },
+    "member_id": {
+      "label": "会員番号",
+      "category": "identifier",
+      "risk": "normal"
+    },
+    "login_id": {
+      "label": "ログインID",
+      "category": "identifier",
+      "risk": "normal"
+    },
+    "password": {
+      "label": "パスワード",
+      "category": "credential",
+      "risk": "high"
+    },
+    "password_plain": {
+      "label": "パスワード(平文)",
+      "category": "credential",
+      "risk": "high",
+      "parent": "password"
+    },
+    "password_hash": {
+      "label": "パスワード(ハッシュ化)",
+      "category": "credential",
+      "risk": "high",
+      "parent": "password"
+    },
+    "password_encrypted": {
+      "label": "パスワード(暗号化)",
+      "category": "credential",
+      "risk": "high",
+      "parent": "password"
+    },
+    "drivers_license": {
+      "label": "運転免許証の情報",
+      "category": "public_document",
+      "risk": "high"
+    },
+    "drivers_license_number": {
+      "label": "運転免許証番号",
+      "category": "public_document",
+      "risk": "high",
+      "parent": "drivers_license"
+    },
+    "drivers_license_image": {
+      "label": "運転免許証の画像",
+      "category": "public_document",
+      "risk": "high",
+      "parent": "drivers_license"
+    },
+    "id_document": {
+      "label": "本人確認書類",
+      "category": "public_document",
+      "risk": "high"
+    },
+    "id_document_image": {
+      "label": "本人確認書類の画像",
+      "category": "public_document",
+      "risk": "high",
+      "parent": "id_document"
+    },
+    "my_number": {
+      "label": "マイナンバー",
+      "category": "public_document",
+      "risk": "high"
+    },
+    "passport": {
+      "label": "パスポート番号",
+      "category": "public_document",
+      "risk": "high"
+    },
+    "card_number_full": {
+      "label": "クレジットカード番号",
+      "category": "financial",
+      "risk": "high"
+    },
+    "card_cvv": {
+      "label": "セキュリティコード",
+      "category": "financial",
+      "risk": "high"
+    },
+    "card_number_last4": {
+      "label": "カード番号(下4桁)",
+      "category": "financial",
+      "risk": "normal"
+    },
+    "card_expiry": {
+      "label": "カード有効期限",
+      "category": "financial",
+      "risk": "normal"
+    },
+    "card_holder_name": {
+      "label": "カード名義人",
+      "category": "financial",
+      "risk": "normal"
+    },
+    "bank_account": {
+      "label": "銀行口座情報",
+      "category": "financial",
+      "risk": "high"
+    },
+    "purchase_history": {
+      "label": "購入履歴",
+      "category": "behavior",
+      "risk": "normal"
+    },
+    "location_history": {
+      "label": "位置情報",
+      "category": "behavior",
+      "risk": "normal"
+    },
+    "usage_history": {
+      "label": "利用履歴",
+      "category": "behavior",
+      "risk": "normal"
+    },
+    "health": {
+      "label": "健康・医療情報",
+      "category": "sensitive",
+      "risk": "high"
+    },
+    "criminal_record": {
+      "label": "犯罪歴",
+      "category": "sensitive",
+      "risk": "high"
+    },
+    "corporate_info": {
+      "label": "法人会員情報",
+      "category": "other",
+      "risk": "normal"
+    },
+    "workplace": {
+      "label": "勤務先",
+      "category": "other",
+      "risk": "normal"
+    },
+    "linked_service_id": {
+      "label": "連携サービスID",
+      "category": "other",
+      "risk": "normal"
+    },
+    "other": {
+      "label": "その他",
+      "category": "other",
+      "risk": "normal"
+    }
+  },
+  "incidents": [
+    {
+      "id": "SAMPLE-carshare",
+      "service_name": "カーシェア(架空)",
+      "organization": "サンプルモビリティ",
+      "aliases": [
+        "かーしぇあ",
+        "さんぷるもびりてぃ"
+      ],
+      "status": "suspected",
+      "counts": [
+        {
+          "value": 6600000,
+          "unit": "account",
+          "qualifier": "approximate"
+        }
+      ],
+      "data_items": [
+        {
+          "code": "name",
+          "status": "suspected"
+        },
+        {
+          "code": "address",
+          "status": "suspected"
+        },
+        {
+          "code": "birth_date",
+          "status": "suspected"
+        },
+        {
+          "code": "phone",
+          "status": "suspected"
+        },
+        {
+          "code": "email",
+          "status": "suspected"
+        },
+        {
+          "code": "member_id",
+          "status": "suspected"
+        },
+        {
+          "code": "drivers_license",
+          "status": "suspected"
+        },
+        {
+          "code": "id_document",
+          "status": "suspected"
+        },
+        {
+          "code": "corporate_info",
+          "status": "suspected"
+        }
+      ],
+      "first_published_at": "2026-09-25",
+      "last_published_at": "2026-11-20",
+      "disclosures": [
+        {
+          "sequence": 1,
+          "title": "カーシェア(架空)における個人情報漏洩に関するお知らせ",
+          "published_at": "2026-09-25",
+          "url": "https://example.com/",
+          "status": "suspected"
+        },
+        {
+          "sequence": 2,
+          "title": "カーシェア(架空)における個人情報漏洩に関するお知らせ(第2報)",
+          "published_at": "2026-11-20",
+          "url": "https://example.com/",
+          "status": "suspected"
+        }
+      ],
+      "reviewed": false,
+      "sample": true,
+      "eligibility": {
+        "includes_former_members": true,
+        "member_types": [
+          "個人会員",
+          "法人会員"
+        ],
+        "check_url": "https://example.com/check"
+      }
+    },
+    {
+      "id": "SAMPLE-mail",
+      "service_name": "メールサービス(架空)",
+      "organization": "サンプル通信",
+      "aliases": [
+        "めーる",
+        "さんぷるつうしん"
+      ],
+      "status": "confirmed",
+      "counts": [
+        {
+          "value": 12230000,
+          "unit": "email_address",
+          "qualifier": "exact"
+        }
+      ],
+      "data_items": [
+        {
+          "code": "email",
+          "status": "confirmed"
+        }
+      ],
+      "first_published_at": "2026-08-10",
+      "last_published_at": "2026-08-10",
+      "disclosures": [
+        {
+          "sequence": 1,
+          "title": "メールサービス(架空)における個人情報漏洩に関するお知らせ",
+          "published_at": "2026-08-10",
+          "url": "https://example.com/",
+          "status": "confirmed"
+        }
+      ],
+      "reviewed": true,
+      "sample": true
+    },
+    {
+      "id": "SAMPLE-delivery",
+      "service_name": "宅配サービス(架空)",
+      "organization": "サンプル運輸",
+      "aliases": [
+        "たくはい",
+        "さんぷるうんゆ"
+      ],
+      "status": "confirmed",
+      "counts": [],
+      "data_items": [
+        {
+          "code": "name",
+          "status": "confirmed"
+        },
+        {
+          "code": "address",
+          "status": "confirmed"
+        },
+        {
+          "code": "phone",
+          "status": "confirmed"
+        }
+      ],
+      "first_published_at": "2026-07-01",
+      "last_published_at": "2026-07-01",
+      "disclosures": [
+        {
+          "sequence": 1,
+          "title": "宅配サービス(架空)における個人情報漏洩に関するお知らせ",
+          "published_at": "2026-07-01",
+          "url": "https://example.com/",
+          "status": "confirmed"
+        }
+      ],
+      "reviewed": true,
+      "sample": true
+    },
+    {
+      "id": "SAMPLE-shop",
+      "service_name": "通販サイト(架空)",
+      "organization": "サンプル商店",
+      "aliases": [
+        "つうはん",
+        "ec",
+        "さんぷるしょうてん"
+      ],
+      "status": "confirmed",
+      "counts": [
+        {
+          "value": 150000,
+          "unit": "person",
+          "qualifier": "approximate"
+        }
+      ],
+      "data_items": [
+        {
+          "code": "name",
+          "status": "confirmed"
+        },
+        {
+          "code": "address",
+          "status": "confirmed"
+        },
+        {
+          "code": "phone",
+          "status": "confirmed"
+        },
+        {
+          "code": "email",
+          "status": "confirmed"
+        },
+        {
+          "code": "purchase_history",
+          "status": "confirmed"
+        },
+        {
+          "code": "card_number_last4",
+          "status": "confirmed"
+        }
+      ],
+      "first_published_at": "2026-10-12",
+      "last_published_at": "2026-10-12",
+      "disclosures": [
+        {
+          "sequence": 1,
+          "title": "通販サイト(架空)における個人情報漏洩に関するお知らせ",
+          "published_at": "2026-10-12",
+          "url": "https://example.com/",
+          "status": "confirmed"
+        }
+      ],
+      "reviewed": false,
+      "sample": true
+    },
+    {
+      "id": "SAMPLE-electronics",
+      "service_name": "家電ECサイト(架空)",
+      "organization": "サンプル電機",
+      "aliases": [
+        "かでん",
+        "さんぷるでんき"
+      ],
+      "status": "confirmed",
+      "counts": [
+        {
+          "value": 7000000,
+          "unit": "person",
+          "qualifier": "approximate"
+        }
+      ],
+      "data_items": [
+        {
+          "code": "login_id",
+          "status": "confirmed"
+        },
+        {
+          "code": "password_encrypted",
+          "status": "confirmed"
+        }
+      ],
+      "first_published_at": "2026-11-02",
+      "last_published_at": "2026-11-02",
+      "disclosures": [
+        {
+          "sequence": 1,
+          "title": "家電ECサイト(架空)における個人情報漏洩に関するお知らせ",
+          "published_at": "2026-11-02",
+          "url": "https://example.com/",
+          "status": "confirmed"
+        }
+      ],
+      "reviewed": false,
+      "sample": true
+    },
+    {
+      "id": "SAMPLE-payment",
+      "service_name": "決済代行(架空)",
+      "organization": "サンプルペイ",
+      "aliases": [
+        "けっさい",
+        "さんぷるぺい"
+      ],
+      "status": "suspected",
+      "counts": [
+        {
+          "value": 320000,
+          "unit": "card",
+          "qualifier": "upper_bound"
+        }
+      ],
+      "data_items": [
+        {
+          "code": "name",
+          "status": "suspected"
+        },
+        {
+          "code": "card_number_full",
+          "status": "suspected"
+        },
+        {
+          "code": "card_expiry",
+          "status": "exposed"
+        },
+        {
+          "code": "email",
+          "status": "suspected"
+        }
+      ],
+      "first_published_at": "2026-06-18",
+      "last_published_at": "2026-06-18",
+      "disclosures": [
+        {
+          "sequence": 1,
+          "title": "決済代行(架空)における個人情報漏洩に関するお知らせ",
+          "published_at": "2026-06-18",
+          "url": "https://example.com/",
+          "status": "suspected"
+        }
+      ],
+      "reviewed": false,
+      "sample": true
+    },
+    {
+      "id": "SAMPLE-restaurant",
+      "service_name": "飲食店アプリ(架空)",
+      "organization": "サンプルフーズ",
+      "aliases": [
+        "いんしょく",
+        "さんぷるふーず"
+      ],
+      "status": "confirmed",
+      "counts": [
+        {
+          "value": 10788963,
+          "unit": "record",
+          "qualifier": "exact"
+        }
+      ],
+      "data_items": [],
+      "first_published_at": "2026-10-05",
+      "last_published_at": "2026-10-05",
+      "disclosures": [
+        {
+          "sequence": 1,
+          "title": "飲食店アプリ(架空)における個人情報漏洩に関するお知らせ",
+          "published_at": "2026-10-05",
+          "url": "https://example.com/",
+          "status": "confirmed"
+        }
+      ],
+      "reviewed": false,
+      "sample": true
+    }
+  ]
+}

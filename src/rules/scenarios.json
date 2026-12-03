@@ -1,0 +1,39 @@
+{
+  "$comment": "悪用シナリオ。all の各組について、組のどれか 1 つの項目がかたまりに揃っていれば成立する。項目コードは leak-ledger の語彙。親コード（password など）と子コードは別々に書く。",
+  "scenarios": [
+    {
+      "id": "phishing",
+      "title": "本人宛てに見える精巧なフィッシング",
+      "body": "氏名と住所・電話番号を添えたメールは、利用中のサービスからの正規の連絡に見えやすくなります。",
+      "all": [["email"], ["name"], ["address", "phone"]]
+    },
+    {
+      "id": "smishing_call",
+      "title": "サービスの担当を名乗る電話・SMS",
+      "body": "氏名と利用中のサービスが分かっていると、そのサービスの担当者を名乗る電話やSMSを信じやすくなります。",
+      "all": [["phone"], ["name"], ["member_id", "purchase_history", "usage_history", "card_number_last4"]]
+    },
+    {
+      "id": "identity_document",
+      "title": "本人確認書類を使ったなりすまし",
+      "body": "本人確認書類の情報や画像と生年月日が揃うと、オンラインでの口座開設や契約で本人になりすまされるおそれがあります。",
+      "all": [
+        ["drivers_license", "drivers_license_number", "drivers_license_image", "id_document", "id_document_image", "my_number", "passport"],
+        ["name"],
+        ["birth_date"]
+      ]
+    },
+    {
+      "id": "credential_reuse",
+      "title": "パスワード使い回しへの攻撃",
+      "body": "パスワードが解読された場合、同じIDとパスワードを使う他のサービスにも不正ログインされるおそれがあります。",
+      "all": [["login_id", "email"], ["password", "password_plain", "password_hash", "password_encrypted"]]
+    },
+    {
+      "id": "card_fraud",
+      "title": "クレジットカードの不正利用",
+      "body": "カード番号と有効期限やセキュリティコードが揃うと、ネットでの買い物に不正利用されるおそれがあります。",
+      "all": [["card_number_full"], ["card_expiry", "card_cvv"]]
+    }
+  ]
+}

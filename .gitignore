@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 .claude/worktrees/
+
+# 画面用データはビルド時に生成する（実データは leak-ledger から。リポジトリには置かない）
+public/data/
+ledger/
