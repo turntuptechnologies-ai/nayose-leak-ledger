@@ -114,12 +114,13 @@ h1 {
   gap: 20px;
   align-items: flex-start;
 }
-.picker {
-  flex: 1 1 380px;
+.layout > .panel:first-child {
+  flex: 3 1 560px;
 }
-.column {
-  flex: 999 1 560px;
-  min-width: 0;
+.layout > .panel:last-child {
+  flex: 2 1 340px;
+}
+.result-screen {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -192,36 +193,6 @@ h2 {
   margin-top: -8px;
 }
 
-.incident-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.incident {
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-}
-.incident.is-on {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-}
-.incident-toggle {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  width: 100%;
-  min-height: 44px;
-  padding: 12px 14px 6px;
-  background: transparent;
-  border: 0;
-  border-radius: 10px;
-  cursor: pointer;
-  text-align: left;
-}
 .checkbox {
   flex: none;
   width: 20px;
@@ -238,16 +209,6 @@ h2 {
 .is-on .checkbox {
   background: var(--accent);
   border-color: var(--accent);
-}
-.incident-body {
-  flex: 1;
-  min-width: 0;
-}
-.incident-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
 }
 .service {
   font-size: 15px;
@@ -277,26 +238,7 @@ h2 {
   border: 1px solid var(--control);
   color: var(--ink-2);
 }
-.incident-items {
-  display: block;
-  margin-top: 6px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.incident-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  padding: 0 14px 10px 46px;
-  font-size: 12px;
-}
 
-.labels {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 0 14px 12px 46px;
-}
 .label-row {
   display: flex;
   flex-wrap: wrap;
@@ -476,4 +418,229 @@ h2 {
   gap: 8px;
   font-size: 12px;
   color: var(--muted);
+}
+
+/* 手順の表示（1 選ぶ / 2 結果を見る） */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.step-no {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+.steps li[aria-current='step'] {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+.steps li[aria-current='step'] .step-no {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* 選ぶ画面 */
+.picker {
+  margin-bottom: 88px;
+}
+.picker-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+.search-field {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.search-field .search {
+  margin-top: 0;
+}
+.order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  color: var(--ink-2);
+}
+.chip[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+.incident-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.incident-card {
+  width: 100%;
+  height: 100%;
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.incident-card:hover {
+  border-color: var(--control);
+}
+.incident-card.is-on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.incident-name {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.incident-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.4;
+}
+.incident-card .incident-meta {
+  margin-top: 0;
+  gap: 4px 10px;
+}
+
+/* 選ぶ画面の下に固定する帯 */
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 16px rgb(22 24 29 / 6%);
+}
+.action-bar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.action-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.action-count {
+  flex: none;
+  font-weight: 700;
+}
+.action-names {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.primary-button,
+.secondary-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.primary-button {
+  background: var(--accent);
+  color: #fff;
+}
+.primary-button:hover {
+  background: var(--accent-strong);
+  color: #fff;
+}
+.secondary-button {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent-strong);
+  background: var(--surface);
+}
+
+/* 結果画面の「選んだサービス」 */
+.selected-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.selected-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.selected-name {
+  flex: 0 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.selected-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+}
+.selected-links .link-button {
+  margin-left: 0;
+}
+.labels {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.incident-card .incident-meta > span {
+  white-space: nowrap;
 }
