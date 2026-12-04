@@ -1,6 +1,6 @@
 // leak-ledger の事案 JSON を、画面用の形（src/model/types.ts の SiteIncident）に変換する。
 // 原文の引用（source_text）、スナップショットの場所、Issue 番号など公開に要らないものは落とす。
-import type { SiteData, SiteIncident, Status, VocabEntry } from '../../src/model/types.ts';
+import type { CauseCategory, SiteData, SiteIncident, Status, VocabEntry } from '../../src/model/types.ts';
 
 /** leak-ledger 側の形のうち、ここで読むところだけ */
 export interface LedgerIncident {
@@ -14,6 +14,7 @@ export interface LedgerIncident {
     published_at: string;
     url: string;
     status: Status;
+    cause?: { category: CauseCategory; supplier?: string; source_text: string };
     eligibility?: {
       registered_from?: string;
       registered_to?: string;
@@ -44,6 +45,13 @@ export function toSiteIncident(src: LedgerIncident): SiteIncident {
     void source_text;
     eligibility = rest;
   }
+  const withCause = [...ds].reverse().find((d) => d.cause);
+  const supplier = ds.find((d) => d.cause?.supplier)?.cause?.supplier;
+  const cause: SiteIncident['cause'] = withCause?.cause
+    ? supplier
+      ? { category: withCause.cause.category, supplier }
+      : { category: withCause.cause.category }
+    : undefined;
   return {
     id: src.incident_id,
     service_name: src.service_name ?? src.organization.name,
@@ -57,6 +65,7 @@ export function toSiteIncident(src: LedgerIncident): SiteIncident {
     disclosures: ds.map(({ sequence, title, published_at, url, status }) => ({ sequence, title, published_at, url, status })),
     reviewed: ds.every((d) => d.review.status === 'human_reviewed'),
     ...(eligibility ? { eligibility } : {}),
+    ...(cause ? { cause } : {}),
   };
 }
 

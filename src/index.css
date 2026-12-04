@@ -232,6 +232,17 @@ h2 {
 .status-confirmed {
   color: var(--warn-ink);
 }
+/* 同じ会社の事案を見分ける札（委託先・原因） */
+.cause-tag {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--accent-soft, rgba(0, 0, 0, 0.06));
+  color: var(--ink-2);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
 .unreviewed {
   padding: 0 6px;
   border-radius: 4px;

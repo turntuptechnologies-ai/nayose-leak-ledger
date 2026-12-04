@@ -5,7 +5,7 @@ import { Scenarios } from './components/Scenarios.tsx';
 import { Selected } from './components/Selected.tsx';
 import { useRoute } from './model/route.ts';
 import { compute } from './model/nayose.ts';
-import { formatDate } from './model/format.ts';
+import { causeTags, formatDate } from './model/format.ts';
 import { type Saved, clear, EMPTY, load, save } from './model/storage.ts';
 import type { SiteData, SiteIncident } from './model/types.ts';
 
@@ -26,6 +26,7 @@ export default function App() {
 
   useEffect(() => save(saved), [saved]);
 
+  const tags = useMemo(() => causeTags(data?.incidents ?? []), [data]);
   const byId = useMemo(() => new Map((data?.incidents ?? []).map((i) => [i.id, i])), [data]);
   // 保存していた id のうち、いまのデータにないもの（取り下げ・改番）は無視する
   const selected = useMemo(
@@ -74,11 +75,11 @@ export default function App() {
         </p>
       )}
 
-      {data && route === 'pick' && <Picker incidents={data.incidents} saved={saved} onChange={update} />}
+      {data && route === 'pick' && <Picker incidents={data.incidents} tags={tags} saved={saved} onChange={update} />}
 
       {data && route === 'result' && (
         <div className="result-screen">
-          <Selected selected={selected} saved={saved} onChange={update} />
+          <Selected selected={selected} tags={tags} saved={saved} onChange={update} />
           <div className="layout">
             <Results
               result={result}

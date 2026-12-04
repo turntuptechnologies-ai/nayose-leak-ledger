@@ -73,6 +73,19 @@ describe('buildSiteData', () => {
     expect(json).not.toContain('github_issue');
   });
 
+  it('原因は分類と委託先だけを出す（委託先は最初に書かれた報、分類は最新の報）', () => {
+    const src = structuredClone(ledgerIncident);
+    src.disclosures[0].cause = { category: 'supply_chain', supplier: '架空配信サービス', source_text: '架空配信サービスへの不正アクセス' };
+    src.disclosures[1].cause = { category: 'supply_chain', source_text: '委託先への不正アクセス' };
+    const out = buildSiteData([src], vocab, '2026-12-01T00:00:00Z');
+    expect(out.incidents[0].cause).toEqual({ category: 'supply_chain', supplier: '架空配信サービス' });
+    expect(JSON.stringify(out)).not.toContain('不正アクセス');
+  });
+
+  it('原因の書かれていない事案には cause を出さない', () => {
+    expect(inc.cause).toBeUndefined();
+  });
+
   it('語彙にない項目コードがあれば止める', () => {
     const bad = structuredClone(ledgerIncident);
     bad.latest_data_items = [{ code: 'unknown_code' }];

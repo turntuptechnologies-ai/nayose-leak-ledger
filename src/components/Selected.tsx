@@ -5,12 +5,14 @@ import type { SiteIncident } from '../model/types.ts';
 
 interface Props {
   selected: SiteIncident[];
+  /** 事案を見分ける札（causeTags） */
+  tags: Record<string, string>;
   saved: Saved;
   onChange: (patch: Partial<Saved>) => void;
 }
 
 /** 結果画面の上: 選んだサービスと、サービスごとの連絡先の使い分け */
-export function Selected({ selected, saved, onChange }: Props) {
+export function Selected({ selected, tags, saved, onChange }: Props) {
   const setLabel = (id: string, kind: string, index: number) =>
     onChange({ labels: { ...saved.labels, [id]: { ...saved.labels[id], [kind]: index } } });
 
@@ -46,6 +48,7 @@ export function Selected({ selected, saved, onChange }: Props) {
                 <li key={inc.id} className="selected-row">
                   <div className="selected-name">
                     <span className="service">{inc.service_name}</span>
+                    {tags[inc.id] && <span className="cause-tag">{tags[inc.id]}</span>}
                     <span className="selected-links">
                       <a href={latest.url} rel="noreferrer">
                         公表文を開く

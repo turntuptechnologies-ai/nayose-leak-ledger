@@ -33,6 +33,25 @@ export interface SiteEligibility {
   check_url?: string;
 }
 
+export type CauseCategory =
+  | 'unauthorized_access'
+  | 'ransomware'
+  | 'credential_abuse'
+  | 'vulnerability'
+  | 'supply_chain'
+  | 'misdelivery'
+  | 'insider'
+  | 'loss_theft'
+  | 'unknown'
+  | 'other';
+
+export interface SiteCause {
+  /** 最も新しい報の原因の分類 */
+  category: CauseCategory;
+  /** 委託先（サービス名または会社名、原文の表記） */
+  supplier?: string;
+}
+
 export interface SiteIncident {
   id: string;
   service_name: string;
@@ -49,6 +68,7 @@ export interface SiteIncident {
   /** 架空のサンプル（動作確認用） */
   sample?: boolean;
   eligibility?: SiteEligibility;
+  cause?: SiteCause;
 }
 
 export interface SiteData {
