@@ -77,9 +77,9 @@ export default function App() {
 
         {data && route === 'result' && (
           <>
-            <Summary result={result} byId={byId} selectedCount={selected.length} />
             <div className="result-layout">
               <div className="result-main">
+                <Summary result={result} byId={byId} selectedCount={selected.length} />
                 <Results
                   result={result}
                   byId={byId}
