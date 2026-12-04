@@ -34,7 +34,7 @@ export function Results(props: Props) {
     return (
       <article key={g.members.join('|')} className="group">
         <p className="group-lead">
-          {g.members.map(name).join('、')} の漏洩は、同じ人の情報としてまとめられます。揃うのは次の{items.length}項目です。
+          {g.members.map(name).join('、')}<span className="group-count">{items.length}項目</span>
         </p>
         <ul className="profile">
           {items.map((it) => {
@@ -55,7 +55,6 @@ export function Results(props: Props) {
           {g.edges.map((e) => (
             <li key={`${e.a}|${e.b}`}>{edgeReason(e, byId)}</li>
           ))}
-          {g.indirect && <li>直接の共通点がないサービスどうしも、間のサービスを介してまとめられます。</li>}
         </ul>
       </article>
     );
@@ -77,14 +76,7 @@ export function Results(props: Props) {
           漏洩確認の項目だけで計算: {confirmedOnly ? 'オン' : 'オフ'}
         </button>
       </div>
-      {!confirmedOnly && selectedCount > 0 && (
-        <p className="muted small">「漏洩のおそれ」の項目も漏れたものとして、最悪の場合を計算しています。</p>
-      )}
-
-      {selectedCount === 0 && <p className="empty">サービスを選ぶと、ここに結果が表示されます。</p>}
-      {selectedCount > 0 && result.groups.length === 0 && (
-        <p className="empty">選んだサービスの漏洩どうしは結びつきません。それぞれの情報は別々のままです。</p>
-      )}
+      {selectedCount > 0 && result.groups.length === 0 && <p className="empty">つながる漏洩はありません。</p>}
 
       <div className="groups">{result.groups.map(groupCard)}</div>
 
@@ -100,23 +92,13 @@ export function Results(props: Props) {
       )}
 
       {selectedCount > 0 && (
-        <>
-          <p className="muted small">オレンジの枠は、本人確認書類や認証情報など、単独でも悪用されやすい項目です。</p>
-        </>
-      )}
-
-      {selectedCount > 0 && (
         <div id="graph-area" className="graph-area">
-          <h3 className="list-title">なぜまとめられるの？</h3>
-          <p className="small">
-            同じ連絡先などが共通する漏洩どうしを線で結んでいます。線をたどって行き着けるサービスの情報は、すべて同じ人のものとしてまとめられます。
-          </p>
+          <h3 className="list-title">つながり</h3>
           <Graph result={result} byId={byId} />
-          {result.edges.some((e) => e.weak) && (
-            <p className="muted small">
-              破線は、氏名と住所、氏名と生年月日の一致だけでつながったものです。別人の可能性が残る弱い手がかりですが、最悪の場合としてまとめて計算しています。
-            </p>
-          )}
+          <p className="legend">
+            <span className="legend-high">オレンジ</span> 単独でも悪用されやすい項目
+            {result.edges.some((e) => e.weak) && <>　<span className="legend-weak">破線</span> 氏名と住所・生年月日の一致だけ（別人の可能性あり）</>}
+          </p>
         </div>
       )}
     </section>

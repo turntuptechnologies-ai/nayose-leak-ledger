@@ -39,11 +39,11 @@ export function Selected({ selected, tags, saved, onChange }: Props) {
         </div>
       </div>
       {selected.length === 0 ? (
-        <p className="empty">サービスが選ばれていません。「選び直す」から使っているサービスを選んでください。</p>
+        <p className="empty">まだ選んでいません。</p>
       ) : (
         <>
           <p className="muted small">
-            最初は、すべて同じメールアドレス・電話番号で登録したものとして計算します。サービスごとに使い分けていれば変えてください。結果がすぐ変わります。実際のアドレスや番号は入力しません。
+            サービスごとにメールアドレスや電話番号を使い分けていれば、ここで分けてください。
           </p>
           <ul className="selected-list">
             {selected.map((inc) => {

@@ -43,25 +43,8 @@ export default function App() {
   return (
     <div className="page">
       <header className="site-header">
-        <div>
-          <p className="eyebrow">NAYOSE LEAK LEDGER</p>
-          <h1>個人情報漏洩名寄せシミュレーター</h1>
-          <p className="lead">
-            使っているサービスを選ぶと、漏洩した情報を突き合わせたときに、あなたについて何がまとめて知られるかを表示します。
-          </p>
-        </div>
-        <ol className="steps" aria-label="手順">
-          <li aria-current={route === 'pick' ? 'step' : undefined}>
-            <span className="step-no">1</span>選ぶ
-          </li>
-          <li aria-current={route === 'result' ? 'step' : undefined}>
-            <span className="step-no">2</span>結果を見る
-          </li>
-        </ol>
-        <p className="notice">
-          選択内容はこのブラウザの中だけで計算し、外部に送信しません。数字と項目は各社の公表に基づきます。
-          {data && <> データの最終更新: {formatDate(data.generated_at)}</>}
-        </p>
+        <h1>個人情報漏洩名寄せシミュレーター</h1>
+        <p className="lead">使っているサービスの漏洩をつなぎ合わせると、何がそろうか。</p>
       </header>
 
       {data?.source === 'sample' && (
@@ -96,11 +79,10 @@ export default function App() {
 
       <footer className="site-footer">
         <p>
-          ここでの「まとめられる」は、漏洩した情報どうしを共通の連絡先などで突き合わせれば同じ人のものと見なせる、という意味です。
-          実際に悪用されたかどうかを示すものではありません。
+          各社の公表に基づく{data && <>（{formatDate(data.generated_at)} 更新）</>}。悪用されたかどうかは示しません。
         </p>
         <p>
-          選んだサービスと連絡先の使い分けは、次に開いたときのためにこのブラウザ（localStorage）にだけ保存します。
+          計算と保存はこのブラウザの中だけで、外部に送信しません。
           <button
             type="button"
             className="link-button"
