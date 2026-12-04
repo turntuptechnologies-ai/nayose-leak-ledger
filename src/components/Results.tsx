@@ -1,7 +1,7 @@
-import type { Group, Result } from '../model/nayose.ts';
+import type { Edge, Group, Result } from '../model/nayose.ts';
 import { PICK_HASH } from '../model/route.ts';
 import type { SiteIncident, VocabEntry } from '../model/types.ts';
-import { Graph } from './Graph.tsx';
+import { GraphDialog } from './GraphDialog.tsx';
 
 interface Props {
   result: Result;
@@ -29,6 +29,18 @@ export function sortItems<T extends { code: string }>(items: T[], vocab: Record<
   const order = Object.keys(vocab);
   const rank = (code: string) => (vocab[code]?.risk === 'high' ? 0 : 1);
   return [...items].sort((a, b) => rank(a.code) - rank(b.code) || order.indexOf(a.code) - order.indexOf(b.code));
+}
+
+/** まとまりがどの共通点でつながるかを「同じメールA・同じ電話1」の形にする（重複は除く） */
+export function linkKeys(edges: Edge[]): string {
+  const words: string[] = [];
+  for (const e of edges) {
+    for (const k of e.keys) {
+      const w = e.weak ? `${k.name}の一致（弱い手がかり）` : `同じ${k.labelName ?? k.name}`;
+      if (!words.includes(w)) words.push(w);
+    }
+  }
+  return words.join('・');
 }
 
 /** 結果画面の見出しと要点 */
@@ -118,17 +130,11 @@ export function Results(props: Props) {
 
       <section className="card" aria-labelledby="links-title">
         <h2 id="links-title">どうつながるか</h2>
-        <Graph result={result} byId={byId} />
-        {result.groups
-          .filter((g) => g.indirect)
-          .map((g) => (
-            <p key={g.members.join('|')} className="link-note">
-              {g.members.map(name).join('、')}は、間のサービスをたどると一人分にまとまります。
-            </p>
-          ))}
-        {result.edges.some((e) => e.weak) && (
-          <p className="link-note">破線は、氏名と住所・生年月日の一致だけでつながったものです（別人の可能性もある弱い手がかり）。</p>
-        )}
+        {result.groups.map((g) => (
+          <p key={g.members.join('|')} className="link-summary">
+            {g.members.map(name).join('・')} の{g.members.length}つが、{linkKeys(g.edges)}でつながります。
+          </p>
+        ))}
         {result.singles.length > 0 && (
           <ul className="single-rows">
             {result.singles.map((g) => (
@@ -139,6 +145,7 @@ export function Results(props: Props) {
             ))}
           </ul>
         )}
+        {result.groups.length > 0 && <GraphDialog result={result} byId={byId} />}
       </section>
     </>
   );
