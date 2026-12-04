@@ -532,55 +532,22 @@ input[type='radio'] {
 }
 
 /* どうつながるか */
-.link-group {
-  margin-top: 20px;
+.graph-scroll {
+  margin-top: 16px;
+  overflow-x: auto;
 }
-.link-rows {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-}
-.link-row {
-  display: flex;
-  align-items: center;
+.graph {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 .service-pill {
   flex: none;
-  max-width: 40%;
-  padding: 6px 16px;
-  border: 2px solid var(--blue-900);
+  padding: 4px 14px;
+  border: 2px solid var(--gray-200);
   border-radius: 999px;
-  background: var(--blue-50);
   font-weight: 700;
   line-height: 1.5;
-}
-.service-pill.is-alone {
-  max-width: none;
-  border-color: var(--gray-200);
-  background: var(--white);
-  color: var(--gray-700);
-}
-.link-line {
-  flex: 1 1 80px;
-  min-width: 80px;
-  margin: 0 8px;
-  display: flex;
-  justify-content: center;
-  border-bottom: 2px solid var(--blue-900);
-}
-.link-row.is-weak .link-line {
-  border-bottom: 2px dashed var(--gray-536);
-}
-.link-label {
-  padding-bottom: 2px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--blue-900);
-  text-align: center;
-}
-.link-row.is-weak .link-label {
-  color: var(--gray-700);
 }
 .link-note {
   margin-top: 12px;
@@ -776,26 +743,6 @@ input[type='radio'] {
   }
   .card {
     padding: 20px;
-  }
-  .link-row {
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .service-pill {
-    max-width: 100%;
-  }
-  .link-line {
-    flex-basis: 100%;
-    margin: 0;
-    border-bottom: 0;
-    border-left: 2px solid var(--blue-900);
-    justify-content: flex-start;
-    padding-left: 12px;
-    margin-left: 20px;
-  }
-  .link-row.is-weak .link-line {
-    border-bottom: 0;
-    border-left: 2px dashed var(--gray-536);
   }
   .action-names {
     display: none;

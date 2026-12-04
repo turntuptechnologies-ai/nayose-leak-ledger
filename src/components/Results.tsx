@@ -1,6 +1,7 @@
-import type { Edge, Group, Result } from '../model/nayose.ts';
+import type { Group, Result } from '../model/nayose.ts';
 import { PICK_HASH } from '../model/route.ts';
 import type { SiteIncident, VocabEntry } from '../model/types.ts';
+import { Graph } from './Graph.tsx';
 
 interface Props {
   result: Result;
@@ -28,12 +29,6 @@ export function sortItems<T extends { code: string }>(items: T[], vocab: Record<
   const order = Object.keys(vocab);
   const rank = (code: string) => (vocab[code]?.risk === 'high' ? 0 : 1);
   return [...items].sort((a, b) => rank(a.code) - rank(b.code) || order.indexOf(a.code) - order.indexOf(b.code));
-}
-
-/** 線に添える短い言葉（同じメールA、氏名・住所が一致 など） */
-export function edgeLabel(e: Edge): string {
-  if (e.weak) return `${e.keys.map((k) => k.name).join('・')}が一致`;
-  return `同じ${e.keys.map((k) => k.labelName ?? k.name).join('・')}`;
 }
 
 /** 結果画面の見出しと要点 */
@@ -123,30 +118,22 @@ export function Results(props: Props) {
 
       <section className="card" aria-labelledby="links-title">
         <h2 id="links-title">どうつながるか</h2>
-        {result.groups.map((g) => (
-          <div key={g.members.join('|')} className="link-group">
-            <ul className="link-rows">
-              {g.edges.map((e) => (
-                <li key={`${e.a}|${e.b}`} className={`link-row${e.weak ? ' is-weak' : ''}`}>
-                  <span className="service-pill">{name(e.a)}</span>
-                  <span className="link-line">
-                    <span className="link-label">{edgeLabel(e)}</span>
-                  </span>
-                  <span className="service-pill">{name(e.b)}</span>
-                </li>
-              ))}
-            </ul>
-            {g.indirect && <p className="link-note">これらをたどると、{g.members.length}つのサービスの漏洩が一人分にまとまります。</p>}
-          </div>
-        ))}
+        <Graph result={result} byId={byId} />
+        {result.groups
+          .filter((g) => g.indirect)
+          .map((g) => (
+            <p key={g.members.join('|')} className="link-note">
+              {g.members.map(name).join('、')}は、間のサービスをたどると一人分にまとまります。
+            </p>
+          ))}
         {result.edges.some((e) => e.weak) && (
-          <p className="link-note">点線は、氏名と住所・生年月日の一致だけでつながったものです（別人の可能性もある弱い手がかり）。</p>
+          <p className="link-note">破線は、氏名と住所・生年月日の一致だけでつながったものです（別人の可能性もある弱い手がかり）。</p>
         )}
         {result.singles.length > 0 && (
           <ul className="single-rows">
             {result.singles.map((g) => (
               <li key={g.members[0]}>
-                <span className="service-pill is-alone">{name(g.members[0])}</span>
+                <span className="service-pill">{name(g.members[0])}</span>
                 <span>{singleText(g)}</span>
               </li>
             ))}
