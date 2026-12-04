@@ -127,7 +127,6 @@ export function Picker({ incidents, tags, saved, onChange }: Props) {
             {incidents.length === 0 ? '公開できる事案はまだありません。' : '当てはまるサービスはありません。'}
           </p>
         )}
-        <p className="hint">漏れた項目や、サービスごとの連絡先の使い分けは「結果」の画面で表示・変更します。</p>
       </section>
 
       <div className="action-bar">
@@ -143,9 +142,7 @@ export function Picker({ incidents, tags, saved, onChange }: Props) {
                 結果を見る
               </a>
             </div>
-          ) : (
-            <span className="muted small">サービスを選ぶと結果を見られます</span>
-          )}
+          ) : null}
         </div>
       </div>
     </>
