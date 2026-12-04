@@ -609,6 +609,30 @@ h2 {
   background: var(--surface);
 }
 
+/* 選択をすべて外す（取り消せないので主ボタンより控えめに） */
+.action-buttons {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.clear-button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.clear-button:hover {
+  border-color: var(--control);
+  color: var(--ink);
+}
+
 /* 結果画面の「選んだサービス」 */
 .selected-list {
   list-style: none;

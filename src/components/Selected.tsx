@@ -1,4 +1,5 @@
 import { LABEL_STYLES, labelKindsOf, labelName } from '../model/nayose.ts';
+import { ClearSelection } from './ClearSelection.tsx';
 import { PICK_HASH } from '../model/route.ts';
 import type { Saved } from '../model/storage.ts';
 import type { SiteIncident } from '../model/types.ts';
@@ -30,9 +31,12 @@ export function Selected({ selected, tags, saved, onChange }: Props) {
     <section className="panel" aria-labelledby="selected-title">
       <div className="panel-head">
         <h2 id="selected-title">選んだサービス（{selected.length} 件）</h2>
-        <a className="secondary-button" href={PICK_HASH}>
-          選び直す
-        </a>
+        <div className="action-buttons">
+          <ClearSelection count={selected.length} onChange={onChange} />
+          <a className="secondary-button" href={PICK_HASH}>
+            選び直す
+          </a>
+        </div>
       </div>
       {selected.length === 0 ? (
         <p className="empty">サービスが選ばれていません。「選び直す」から使っているサービスを選んでください。</p>
