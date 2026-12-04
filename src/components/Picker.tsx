@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { ClearSelection } from './ClearSelection.tsx';
 import { formatCount, formatDate, STATUS_LABEL } from '../model/format.ts';
 import { RESULT_HASH } from '../model/route.ts';
 import { searchIncidents } from '../model/search.ts';
@@ -136,9 +137,12 @@ export function Picker({ incidents, tags, saved, onChange }: Props) {
             <span className="action-names">{selected.map((i) => i.service_name).join('、')}</span>
           </div>
           {selected.length > 0 ? (
-            <a className="primary-button" href={RESULT_HASH}>
-              結果を見る
-            </a>
+            <div className="action-buttons">
+              <ClearSelection count={selected.length} onChange={onChange} />
+              <a className="primary-button" href={RESULT_HASH}>
+                結果を見る
+              </a>
+            </div>
           ) : (
             <span className="muted small">サービスを選ぶと結果を見られます</span>
           )}
