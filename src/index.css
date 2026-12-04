@@ -85,7 +85,7 @@ a:hover {
 }
 
 .container {
-  max-width: 1120px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -382,7 +382,7 @@ input[type='radio'] {
   background: var(--white);
 }
 .action-bar-inner {
-  max-width: 1120px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: 12px 24px;
   display: flex;
