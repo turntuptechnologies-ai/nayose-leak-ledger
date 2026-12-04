@@ -2,7 +2,7 @@ import type { Result } from '../model/nayose.ts';
 import type { SiteIncident } from '../model/types.ts';
 
 // つながった範囲ごとの色。隣り合う色は明るさも変えて、色だけに頼らず見分けられるようにする
-const COLORS = ['#2457D6', '#B45309', '#0F766E', '#7C3AED', '#374151', '#9D174D', '#1E3A8A', '#4D7C0F'];
+const COLORS = ['#0017C1', '#AC3E00', '#197A4B', '#5C10BE', '#4D4D4D', '#A90000', '#00428C', '#6E5600'];
 
 const W = 480;
 const H = 300;
@@ -11,7 +11,7 @@ const RY = 105;
 const MAX_CHARS = 9;
 
 const shorten = (s: string) => (s.length > MAX_CHARS ? `${s.slice(0, MAX_CHARS - 1)}…` : s);
-const nodeWidth = (label: string) => label.length * 12.5 + 16;
+const nodeWidth = (label: string) => label.length * 13.5 + 18;
 
 /** 事案を楕円上に並べ、共通の突合キーを線で結ぶ。強い連結は実線、弱い連結は破線 */
 export function Graph({ result, byId }: { result: Result; byId: Map<string, SiteIncident> }) {
@@ -45,7 +45,7 @@ export function Graph({ result, byId }: { result: Result; byId: Map<string, Site
               y1={p.y}
               x2={q.x}
               y2={q.y}
-              stroke={e.weak ? '#8A909B' : '#16181D'}
+              stroke={e.weak ? '#767676' : '#1A1A1A'}
               strokeWidth={2.5}
               strokeDasharray={e.weak ? '6 5' : undefined}
             />
@@ -55,13 +55,13 @@ export function Graph({ result, byId }: { result: Result; byId: Map<string, Site
           const p = pos.get(e.a)!;
           const q = pos.get(e.b)!;
           const text = e.keys.map((k) => k.labelName ?? k.name).join('・');
-          const w = text.length * 11 + 10;
+          const w = text.length * 12.5 + 12;
           const x = (p.x + q.x) / 2;
           const y = (p.y + q.y) / 2;
           return (
             <g key={`t-${e.a}|${e.b}`}>
-              <rect x={x - w / 2} y={y - 10} width={w} height={20} rx={4} fill="#FFFFFF" stroke="#D9DCE1" />
-              <text x={x} y={y + 4} textAnchor="middle" fontSize={11} fill="#16181D">
+              <rect x={x - w / 2} y={y - 10} width={w} height={20} rx={4} fill="#FFFFFF" stroke="#CCCCCC" />
+              <text x={x} y={y + 4} textAnchor="middle" fontSize={12} fill="#1A1A1A">
                 {text}
               </text>
             </g>
@@ -76,7 +76,7 @@ export function Graph({ result, byId }: { result: Result; byId: Map<string, Site
             <g key={`n-${id}`}>
               <title>{full}</title>
               <rect x={p.x - w / 2} y={p.y - 14} width={w} height={28} rx={8} fill="#FFFFFF" stroke={color(id)} strokeWidth={2.5} />
-              <text x={p.x} y={p.y + 4.5} textAnchor="middle" fontSize={12} fontWeight={700} fill="#16181D">
+              <text x={p.x} y={p.y + 4.5} textAnchor="middle" fontSize={13} fontWeight={700} fill="#1A1A1A">
                 {label}
               </text>
             </g>
