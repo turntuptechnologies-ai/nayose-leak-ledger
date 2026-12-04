@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { Edge, Group, Result } from '../model/nayose.ts';
 import type { SiteIncident, VocabEntry } from '../model/types.ts';
 import { Graph } from './Graph.tsx';
@@ -28,7 +27,6 @@ export function edgeReason(e: Edge, byId: Map<string, SiteIncident>): string {
 
 export function Results(props: Props) {
   const { result, byId, vocab, selectedCount, confirmedOnly } = props;
-  const [showGraph, setShowGraph] = useState(false);
   const name = (id: string) => byId.get(id)?.service_name ?? id;
 
   const groupCard = (g: Group) => {
@@ -104,20 +102,12 @@ export function Results(props: Props) {
       {selectedCount > 0 && (
         <>
           <p className="muted small">オレンジの枠は、本人確認書類や認証情報など、単独でも悪用されやすい項目です。</p>
-          <button
-            type="button"
-            className="secondary"
-            aria-expanded={showGraph}
-            aria-controls="graph-area"
-            onClick={() => setShowGraph((v) => !v)}
-          >
-            {showGraph ? '図を閉じる' : 'なぜまとめられるの？（図で見る）'}
-          </button>
         </>
       )}
 
-      {showGraph && selectedCount > 0 && (
+      {selectedCount > 0 && (
         <div id="graph-area" className="graph-area">
+          <h3 className="list-title">なぜまとめられるの？</h3>
           <p className="small">
             同じ連絡先などが共通する漏洩どうしを線で結んでいます。線をたどって行き着けるサービスの情報は、すべて同じ人のものとしてまとめられます。
           </p>
