@@ -44,7 +44,7 @@ export default function App() {
       <header className="site-header">
         <div>
           <p className="eyebrow">NAYOSE LEAK LEDGER</p>
-          <h1>名寄せシミュレーター</h1>
+          <h1>個人情報漏洩名寄せシミュレーター</h1>
           <p className="lead">
             使っているサービスを選ぶと、漏洩した情報を突き合わせたときに、あなたについて何がまとめて知られるかを表示します。
           </p>
