@@ -96,8 +96,48 @@ a:hover {
 }
 .site-header .container {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
   min-height: 64px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* 手順の表示（1 選ぶ / 2 結果を見る） */
+.steps {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  color: var(--gray-700);
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-no {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--gray-536);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+.steps li[aria-current='step'] {
+  color: var(--blue-900);
+  font-weight: 700;
+}
+.steps li[aria-current='step'] .step-no {
+  background: var(--blue-900);
+  border-color: var(--blue-900);
+  color: var(--white);
 }
 .site-title,
 .site-title:visited {
@@ -152,13 +192,6 @@ h3 {
 .note {
   margin-top: 6px;
   color: var(--gray-700);
-}
-.breadcrumb {
-  margin-bottom: 16px;
-  color: var(--gray-536);
-}
-.breadcrumb [aria-current] {
-  color: var(--gray-900);
 }
 .empty {
   margin-top: 16px;

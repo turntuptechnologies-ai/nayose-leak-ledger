@@ -48,6 +48,14 @@ export default function App() {
           <a className="site-title" href={PICK_HASH}>
             個人情報漏洩名寄せシミュレーター
           </a>
+          <ol className="steps" aria-label="手順">
+            <li aria-current={route === 'pick' ? 'step' : undefined}>
+              <span className="step-no">1</span>選ぶ
+            </li>
+            <li aria-current={route === 'result' ? 'step' : undefined}>
+              <span className="step-no">2</span>結果を見る
+            </li>
+          </ol>
         </div>
       </header>
 
@@ -69,11 +77,6 @@ export default function App() {
 
         {data && route === 'result' && (
           <>
-            <p className="breadcrumb">
-              <a href={PICK_HASH}>選ぶ</a>
-              <span aria-hidden="true"> ＞ </span>
-              <span aria-current="page">結果</span>
-            </p>
             <Summary result={result} byId={byId} selectedCount={selected.length} />
             <div className="result-layout">
               <div className="result-main">
