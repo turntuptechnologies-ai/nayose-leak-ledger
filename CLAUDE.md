@@ -35,7 +35,7 @@ pnpm build
 - `src/rules/join_keys.json` 突合キー（強い / 弱い、連絡先ラベルを見るか）。`src/rules/scenarios.json` 悪用シナリオの成立条件。
 - `src/model/types.ts` 画面用データ（incidents.json）の形。`scripts/build-data.ts` が作る。
 - `src/model/storage.ts` 選択と連絡先ラベルを localStorage にだけ保存する。
-- `src/components/` 画面。「選ぶ」画面（Picker）と「結果」画面（Selected / Results / Graph / Scenarios）の 2 つ。
+- `src/components/` 画面。「選ぶ」画面（Picker）と「結果」画面（Selected / Results / GraphDialog・Graph / Scenarios）の 2 つ。
 - `src/model/route.ts` 画面の切り替え。URL の `#/result` で結果画面、それ以外は選ぶ画面（ブラウザの戻るが効く）。
 - `fixtures/sample-incidents.json` 架空のサンプル。項目コードは leak-ledger の語彙と同じ。
 

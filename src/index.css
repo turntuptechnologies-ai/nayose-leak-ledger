@@ -532,14 +532,65 @@ input[type='radio'] {
 }
 
 /* どうつながるか */
-.graph-scroll {
+.link-summary {
+  margin-top: 12px;
+}
+.graph-open {
+  margin-top: 20px;
+  gap: 8px;
+}
+
+/* つながりの図のモーダル */
+.graph-dialog {
+  width: min(1240px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  color: var(--gray-900);
+  background: var(--white);
+}
+.graph-dialog::backdrop {
+  background: rgba(26, 26, 26, 0.6);
+}
+.graph-dialog-inner {
+  padding: 24px 28px 28px;
+}
+.graph-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.graph-dialog h2 {
+  font-size: 22px;
+}
+.graph-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.graph-close-mark {
+  font-size: 22px;
+  line-height: 1;
+}
+.graph-legend {
+  margin-top: 4px;
+  color: var(--gray-700);
+}
+.graph-frame {
   margin-top: 16px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-12);
+}
+.graph-scroll {
   overflow-x: auto;
+  padding: 12px;
 }
 .graph {
   display: block;
-  max-width: 100%;
-  height: auto;
+  margin: 0 auto;
 }
 .service-pill {
   flex: none;
@@ -743,6 +794,9 @@ input[type='radio'] {
   }
   .card {
     padding: 20px;
+  }
+  .graph-dialog-inner {
+    padding: 16px;
   }
   .action-names {
     display: none;
