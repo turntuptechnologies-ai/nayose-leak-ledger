@@ -1,7 +1,7 @@
 import type { Result, Scenario } from '../model/nayose.ts';
 import type { SiteIncident, VocabEntry } from '../model/types.ts';
 
-/** 成立条件を「メールアドレス + 氏名 + 住所または電話番号」の形にする */
+/** 成立条件を「メールアドレス ＋ 氏名 ＋ 住所または電話番号」の形にする */
 export function needsText(s: Scenario, vocab: Record<string, VocabEntry>): string {
   const label = (c: string) => vocab[c]?.label ?? c;
   return s.all
@@ -10,7 +10,7 @@ export function needsText(s: Scenario, vocab: Record<string, VocabEntry>): strin
       const shown = alts.filter((c) => !(vocab[c]?.parent && alts.includes(vocab[c].parent!)));
       return shown.map(label).join('または');
     })
-    .join(' + ');
+    .join(' ＋ ');
 }
 
 export function Scenarios({ result, byId, vocab }: { result: Result; byId: Map<string, SiteIncident>; vocab: Record<string, VocabEntry> }) {
@@ -18,15 +18,15 @@ export function Scenarios({ result, byId, vocab }: { result: Result; byId: Map<s
   const name = (id: string) => byId.get(id)?.service_name ?? id;
   if (all.length === 0) return null;
   return (
-    <section className="block" aria-labelledby="scenarios-title">
+    <section aria-labelledby="scenarios-title">
       <h2 id="scenarios-title">起こりうること</h2>
       <ul className="scenarios">
         {all.map((s) => (
           <li key={s.key} className="scenario">
             <p className="scenario-title">{s.scenario.title}</p>
-            <p>{s.scenario.body}</p>
-            <p className="note">必要な情報: {needsText(s.scenario, vocab)}</p>
-            <p className="note">出どころ: {s.where.map(name).join('、')}</p>
+            <p className="scenario-body">{s.scenario.body}</p>
+            <p className="scenario-needs">{needsText(s.scenario, vocab)}</p>
+            <p className="scenario-where">出どころ: {s.where.map(name).join('、')}</p>
           </li>
         ))}
       </ul>
