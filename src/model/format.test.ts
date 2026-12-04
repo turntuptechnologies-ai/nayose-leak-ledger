@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { formatCount, formatDate, formatJaNumber } from './format.ts';
+import { causeTags, formatCount, formatDate, formatJaNumber } from './format.ts';
+import type { SiteIncident } from './types.ts';
 
 describe('format', () => {
   it.each([
@@ -17,4 +18,31 @@ describe('format', () => {
   });
 
   it('日付', () => expect(formatDate('2026-09-05')).toBe('2026年9月5日'));
+});
+
+describe('causeTags', () => {
+  const inc = (id: string, organization: string, cause?: SiteIncident['cause']): SiteIncident => ({
+    id,
+    service_name: id,
+    organization,
+    aliases: [],
+    status: 'confirmed',
+    counts: [],
+    data_items: [],
+    first_published_at: '2026-01-01',
+    last_published_at: '2026-01-01',
+    disclosures: [],
+    reviewed: false,
+    ...(cause ? { cause } : {}),
+  });
+
+  it('委託先があれば「◯◯ 経由」、同じ会社の別事案には原因を出し、1社1事案で委託先がなければ出さない', () => {
+    const tags = causeTags([
+      inc('a', '架空商事', { category: 'supply_chain', supplier: '架空配信' }),
+      inc('b', '架空商事', { category: 'unauthorized_access' }),
+      inc('c', '架空商事'),
+      inc('d', '架空電機', { category: 'credential_abuse' }),
+    ]);
+    expect(tags).toEqual({ a: '架空配信 経由', b: '不正アクセス' });
+  });
 });

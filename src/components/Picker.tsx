@@ -8,6 +8,8 @@ import { CheckIcon } from './icons.tsx';
 
 interface Props {
   incidents: SiteIncident[];
+  /** 事案を見分ける札（causeTags） */
+  tags: Record<string, string>;
   saved: Saved;
   onChange: (patch: Partial<Saved>) => void;
 }
@@ -36,7 +38,7 @@ const monthDay = (iso: string) => {
 const byRecent = (a: SiteIncident, b: SiteIncident) => b.last_published_at.localeCompare(a.last_published_at);
 const bySize = (a: SiteIncident, b: SiteIncident) => (mainCount(b)?.value ?? 0) - (mainCount(a)?.value ?? 0);
 
-export function Picker({ incidents, saved, onChange }: Props) {
+export function Picker({ incidents, tags, saved, onChange }: Props) {
   const [query, setQuery] = useState('');
   const [order, setOrder] = useState<Order>('recent');
   const inputId = useId();
@@ -102,6 +104,7 @@ export function Picker({ incidents, saved, onChange }: Props) {
                       <span className="incident-titles">
                         <span className="service">{inc.service_name}</span>
                         <span className="org">{inc.organization}</span>
+                        {tags[inc.id] && <span className="cause-tag">{tags[inc.id]}</span>}
                       </span>
                     </span>
                     <span className="incident-meta">

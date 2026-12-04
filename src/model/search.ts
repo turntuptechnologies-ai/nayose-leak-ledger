@@ -9,13 +9,13 @@ export function foldForSearch(text: string): string {
     .replace(/\s+/gu, '');
 }
 
-/** サービス名・会社名・別名に、空白で区切った語がすべて含まれる事案を返す */
+/** サービス名・会社名・別名・委託先に、空白で区切った語がすべて含まれる事案を返す */
 export function searchIncidents(incidents: SiteIncident[], query: string): SiteIncident[] {
   const words = query.split(/[\s　]+/u).map(foldForSearch).filter(Boolean);
   if (!words.length) return incidents;
   return incidents.filter((inc) => {
     // 欄の境目をまたいで一致しないよう、区切りに検索語に現れない文字を挟む
-    const hay = [inc.service_name, inc.organization, ...inc.aliases].map(foldForSearch).join('\u0000');
+    const hay = [inc.service_name, inc.organization, ...inc.aliases, inc.cause?.supplier ?? ''].map(foldForSearch).join('\u0000');
     return words.every((w) => hay.includes(w));
   });
 }
