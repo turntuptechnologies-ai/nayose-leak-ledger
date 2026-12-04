@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Picker } from './components/Picker.tsx';
-import { Results } from './components/Results.tsx';
+import { Results, Summary } from './components/Results.tsx';
 import { Scenarios } from './components/Scenarios.tsx';
 import { Selected } from './components/Selected.tsx';
-import { useRoute } from './model/route.ts';
+import { PICK_HASH, useRoute } from './model/route.ts';
 import { compute } from './model/nayose.ts';
 import { causeTags, formatDate } from './model/format.ts';
 import { type Saved, clear, EMPTY, load, save } from './model/storage.ts';
@@ -41,63 +41,81 @@ export default function App() {
   const update = (patch: Partial<Saved>) => setSaved((s) => ({ ...s, ...patch }));
 
   return (
-    <div className="page">
+    <>
+      <a className="skip-link" href="#main">本文へ移動</a>
       <header className="site-header">
-        <h1>個人情報漏洩名寄せシミュレーター</h1>
-        <p className="lead">使っているサービスの漏洩をつなぎ合わせると、何がそろうか。</p>
+        <div className="container">
+          <a className="site-title" href={PICK_HASH}>
+            個人情報漏洩名寄せシミュレーター
+          </a>
+        </div>
       </header>
 
-      {data?.source === 'sample' && (
-        <p className="banner" role="status">
-          いま表示しているのは動作確認用の<strong>架空のサンプル</strong>です。実在の会社・サービスではありません。
-        </p>
-      )}
-      {loadError && (
-        <p className="banner banner-error" role="alert">
-          データを読み込めませんでした。時間をおいて再読み込みしてください。
-        </p>
-      )}
-
-      {data && route === 'pick' && <Picker incidents={data.incidents} tags={tags} saved={saved} onChange={update} />}
-
-      {data && route === 'result' && (
-        <div className="result-screen">
-          <Selected selected={selected} tags={tags} saved={saved} onChange={update} />
-          <div className="layout">
-            <Results
-              result={result}
-              byId={byId}
-              vocab={data.vocab}
-              selectedCount={selected.length}
-              confirmedOnly={saved.confirmedOnly}
-              onToggleConfirmedOnly={() => update({ confirmedOnly: !saved.confirmedOnly })}
-            />
-            <Scenarios result={result} byId={byId} vocab={data.vocab} />
+      <main id="main" className={`container page-main${route === 'pick' ? ' has-action-bar' : ''}`}>
+        {data?.source === 'sample' && (
+          <div className="notice notice-warning" role="status">
+            <p>
+              いま表示しているのは動作確認用の<strong>架空のサンプル</strong>です。実在の会社・サービスではありません。
+            </p>
           </div>
-        </div>
-      )}
+        )}
+        {loadError && (
+          <div className="notice notice-error" role="alert">
+            <p>データを読み込めませんでした。時間をおいて再読み込みしてください。</p>
+          </div>
+        )}
+
+        {data && route === 'pick' && <Picker incidents={data.incidents} tags={tags} saved={saved} onChange={update} />}
+
+        {data && route === 'result' && (
+          <>
+            <p className="breadcrumb">
+              <a href={PICK_HASH}>選ぶ</a>
+              <span aria-hidden="true"> ＞ </span>
+              <span aria-current="page">結果</span>
+            </p>
+            <Summary result={result} byId={byId} selectedCount={selected.length} />
+            <div className="result-layout">
+              <div className="result-main">
+                <Results
+                  result={result}
+                  byId={byId}
+                  vocab={data.vocab}
+                  selectedCount={selected.length}
+                  confirmedOnly={saved.confirmedOnly}
+                  onToggleConfirmedOnly={() => update({ confirmedOnly: !saved.confirmedOnly })}
+                />
+                {selected.length > 0 && <Scenarios result={result} byId={byId} vocab={data.vocab} />}
+              </div>
+              <Selected selected={selected} tags={tags} saved={saved} onChange={update} />
+            </div>
+          </>
+        )}
+      </main>
 
       <footer className="site-footer">
-        <p>
-          各社の公表に基づく{data && <>（{formatDate(data.generated_at)} 更新）</>}。悪用されたかどうかは示しません。
-        </p>
-        <p>
-          計算と保存はこのブラウザの中だけで、外部に送信しません。
-          <button
-            type="button"
-            className="link-button"
-            onClick={() => {
-              clear();
-              setSaved(EMPTY);
-            }}
-          >
-            保存した選択を消す
-          </button>
-        </p>
-        <p>
-          <a href={REPO_URL}>ソースコード（GitHub）</a>
-        </p>
+        <div className="container">
+          <p>
+            各社の公表に基づいています{data && <>（{formatDate(data.generated_at)} 更新）</>}。実際に悪用されたかどうかは示しません。
+          </p>
+          <p>
+            計算と保存はこのブラウザの中だけで行い、外部には送信しません。{' '}
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => {
+                clear();
+                setSaved(EMPTY);
+              }}
+            >
+              保存した選択を消す
+            </button>
+          </p>
+          <p>
+            <a href={REPO_URL}>ソースコード（GitHub）</a>
+          </p>
+        </div>
       </footer>
-    </div>
+    </>
   );
 }

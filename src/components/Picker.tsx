@@ -5,7 +5,6 @@ import { RESULT_HASH } from '../model/route.ts';
 import { searchIncidents } from '../model/search.ts';
 import type { Saved } from '../model/storage.ts';
 import type { SiteCount, SiteIncident } from '../model/types.ts';
-import { CheckIcon } from './icons.tsx';
 
 interface Props {
   incidents: SiteIncident[];
@@ -20,7 +19,7 @@ type Order = 'recent' | 'size';
 const PEOPLE_UNITS = new Set<SiteCount['unit']>(['person', 'account', 'email_address']);
 
 /**
- * カードに出す件数は 1 つにする（詳しい内訳は公表文で見る）。
+ * 一覧に出す件数は 1 つにする（詳しい内訳は公表文で見る）。
  * 人・アカウント・メールアドレスの件数があればその最大、なければ全体の最大。
  * 画像のメタデータ件数のように、人数と関係の薄い大きな数を出さないため。
  */
@@ -54,60 +53,56 @@ export function Picker({ incidents, tags, saved, onChange }: Props) {
 
   return (
     <>
-      <section className="panel picker" aria-labelledby="picker-title">
-        <div className="panel-head">
-          <h2 id="picker-title">使っているサービスを選ぶ</h2>
-          <span className="muted small">公開中の事案 {incidents.length} 件</span>
+      <h1>使っているサービスを選んでください</h1>
+      <p className="lead">漏洩が公表されたサービスの中から、登録しているものを選びます。選ぶほど、まとめて知られる情報が分かります。</p>
+
+      <div className="picker-tools">
+        <div className="search-field">
+          <label htmlFor={inputId} className="field-label">
+            サービス名・会社名で探す
+          </label>
+          <input
+            id={inputId}
+            type="search"
+            className="text-input"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="ひらがなの読みでも探せます"
+            autoComplete="off"
+          />
         </div>
-        <div className="picker-tools">
-          <div className="search-field">
-            <label htmlFor={inputId} className="field-label">
-              サービス名・会社名・読みで検索
-            </label>
-            <input
-              id={inputId}
-              type="search"
-              className="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="例: たくはい、サンプル"
-              autoComplete="off"
-            />
-          </div>
-          <div className="order" role="group" aria-label="並び順">
-            <span className="field-label">並び順</span>
-            <button type="button" className="chip" aria-pressed={order === 'recent'} onClick={() => setOrder('recent')}>
-              新しい順
-            </button>
-            <button type="button" className="chip" aria-pressed={order === 'size'} onClick={() => setOrder('size')}>
-              件数の多い順
-            </button>
-          </div>
-        </div>
-        {query && <p className="muted small">検索結果 {shown.length} 件</p>}
-        {shown.length ? (
-          <ul className="incident-grid">
-            {shown.map((inc) => {
-              const on = picked.has(inc.id);
-              const count = mainCount(inc);
-              return (
-                <li key={inc.id}>
-                  <button
-                    type="button"
-                    className={`incident-card${on ? ' is-on' : ''}`}
-                    aria-pressed={on}
-                    onClick={() => toggle(inc.id)}
-                  >
+        <fieldset className="radio-group">
+          <legend className="visually-hidden">並び順</legend>
+          <label className="radio">
+            <input type="radio" name="order" checked={order === 'recent'} onChange={() => setOrder('recent')} />
+            公表が新しい順
+          </label>
+          <label className="radio">
+            <input type="radio" name="order" checked={order === 'size'} onChange={() => setOrder('size')} />
+            件数が多い順
+          </label>
+        </fieldset>
+      </div>
+
+      <p className="list-count" aria-live="polite">
+        {query ? `「${query}」に当てはまる事案 ${shown.length}件` : `公開中の事案 ${incidents.length}件`}
+      </p>
+
+      {shown.length ? (
+        <ul className="incident-list">
+          {shown.map((inc) => {
+            const on = picked.has(inc.id);
+            const count = mainCount(inc);
+            return (
+              <li key={inc.id}>
+                <label className={`incident-row${on ? ' is-on' : ''}`}>
+                  <input type="checkbox" checked={on} onChange={() => toggle(inc.id)} />
+                  <span className="incident-body">
                     <span className="incident-name">
-                      <span className="checkbox" aria-hidden="true">
-                        {on && <CheckIcon />}
-                      </span>
-                      <span className="incident-titles">
-                        <span className="service">{inc.service_name}</span>
-                        <span className="org">{inc.organization}</span>
-                        {tags[inc.id] && <span className="cause-tag">{tags[inc.id]}</span>}
-                      </span>
+                      {inc.service_name}
+                      {tags[inc.id] && <span className="incident-tag">（{tags[inc.id]}）</span>}
                     </span>
+                    <span className="incident-org">{inc.organization}</span>
                     <span className="incident-meta">
                       <span>{formatDate(inc.first_published_at)} 公表</span>
                       {inc.last_published_at.slice(0, 10) !== inc.first_published_at.slice(0, 10) && (
@@ -115,34 +110,32 @@ export function Picker({ incidents, tags, saved, onChange }: Props) {
                       )}
                       {count && <span>{formatCount({ ...count, scope: undefined })}</span>}
                       <span className={`status status-${inc.status}`}>{STATUS_LABEL[inc.status]}</span>
-                      {!inc.reviewed && <span className="unreviewed">未確認</span>}
+                      {!inc.reviewed && <span className="status">未確認</span>}
                     </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="empty">
-            {incidents.length === 0 ? '公開できる事案はまだありません。' : '当てはまるサービスはありません。'}
-          </p>
-        )}
-      </section>
+                  </span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="empty">{incidents.length === 0 ? '公開できる事案はまだありません。' : '当てはまるサービスはありません。'}</p>
+      )}
 
       <div className="action-bar">
         <div className="action-bar-inner">
-          <div className="action-summary">
-            <span className="action-count">{selected.length} 件選択中</span>
+          <p className="action-summary">
+            <strong className="action-count">{selected.length}つ</strong> 選択中
             <span className="action-names">{selected.map((i) => i.service_name).join('、')}</span>
-          </div>
-          {selected.length > 0 ? (
+          </p>
+          {selected.length > 0 && (
             <div className="action-buttons">
               <ClearSelection count={selected.length} onChange={onChange} />
-              <a className="primary-button" href={RESULT_HASH}>
+              <a className="button button-primary" href={RESULT_HASH}>
                 結果を見る
               </a>
             </div>
-          ) : null}
+          )}
         </div>
       </div>
     </>

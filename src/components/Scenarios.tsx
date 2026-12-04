@@ -16,23 +16,20 @@ export function needsText(s: Scenario, vocab: Record<string, VocabEntry>): strin
 export function Scenarios({ result, byId, vocab }: { result: Result; byId: Map<string, SiteIncident>; vocab: Record<string, VocabEntry> }) {
   const all = [...result.groups, ...result.singles].flatMap((g) => g.scenarios.map((s) => ({ ...s, key: `${g.members.join('|')}:${s.scenario.id}` })));
   const name = (id: string) => byId.get(id)?.service_name ?? id;
+  if (all.length === 0) return null;
   return (
-    <section className="panel" aria-labelledby="scenarios-title">
-      <h2 id="scenarios-title">想定される悪用</h2>
-      {all.length === 0 ? (
-        <p className="empty">今の組み合わせで成立する悪用のパターンはありません。</p>
-      ) : (
-        <ul className="scenarios">
-          {all.map((s) => (
-            <li key={s.key} className="scenario">
-              <p className="scenario-title">{s.scenario.title}</p>
-              <p>{s.scenario.body}</p>
-              <p className="muted small">成立条件: {needsText(s.scenario, vocab)}</p>
-              <p className="muted small">情報の出どころ: {s.where.map(name).join('、')}</p>
-            </li>
-          ))}
-        </ul>
-      )}
+    <section className="block" aria-labelledby="scenarios-title">
+      <h2 id="scenarios-title">起こりうること</h2>
+      <ul className="scenarios">
+        {all.map((s) => (
+          <li key={s.key} className="scenario">
+            <p className="scenario-title">{s.scenario.title}</p>
+            <p>{s.scenario.body}</p>
+            <p className="note">必要な情報: {needsText(s.scenario, vocab)}</p>
+            <p className="note">出どころ: {s.where.map(name).join('、')}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
