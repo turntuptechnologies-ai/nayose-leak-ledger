@@ -38,11 +38,10 @@ export function GraphDialog({ result, byId }: { result: Result; byId: Map<string
         <div className="graph-dialog-inner">
           <div className="graph-dialog-head">
             <h2 id="graph-title">つながりの図</h2>
-            <button type="button" className="text-button graph-close" onClick={close}>
-              <span aria-hidden="true" className="graph-close-mark">
-                ×
-              </span>
-              閉じる
+            <button type="button" className="icon-button" aria-label="閉じる" title="閉じる" onClick={close}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true" focusable="false">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
             </button>
           </div>
           <p className="graph-legend">
