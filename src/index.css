@@ -155,9 +155,6 @@ a:hover {
   padding-top: 32px;
   padding-bottom: 64px;
 }
-.page-main.has-action-bar {
-  padding-bottom: 140px;
-}
 .site-footer {
   border-top: 1px solid var(--gray-200);
   color: var(--gray-700);
@@ -166,6 +163,10 @@ a:hover {
 .site-footer .container {
   padding-top: 24px;
   padding-bottom: 24px;
+}
+/* 選ぶ画面では下に固定バー（枠線 1px ＋ 上下 12px ＋ ボタン 56px）があるので、その分だけフッターの下を空ける */
+.site-footer.has-action-bar {
+  padding-bottom: 81px;
 }
 .footer-clear {
   min-height: 32px;

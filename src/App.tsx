@@ -59,7 +59,7 @@ export default function App() {
         </div>
       </header>
 
-      <main id="main" className={`container page-main${route === 'pick' ? ' has-action-bar' : ''}`}>
+      <main id="main" className="container page-main">
         {data?.source === 'sample' && (
           <div className="notice notice-warning" role="status">
             <p>
@@ -96,7 +96,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="site-footer">
+      <footer className={`site-footer${route === 'pick' ? ' has-action-bar' : ''}`}>
         <div className="container">
           <p>
             各社の公表に基づいています{data && <>（{formatDate(data.generated_at)} 更新）</>}。実際に悪用されたかどうかは示しません。
