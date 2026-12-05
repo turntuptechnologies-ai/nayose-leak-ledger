@@ -29,11 +29,22 @@ pnpm dev
 | `src/rules/scenarios.json` | 悪用シナリオの成立条件 |
 | `src/components/` | 画面 |
 | `scripts/build-data.ts` | 画面用データの生成 |
+| `scripts/og/` | OGP 画像（`public/og.png`）の元の SVG と、PNG にするスクリプト |
 | `fixtures/` | 架空のサンプルデータ |
 
 ## Data
 
 事案のデータは別のリポジトリで、公表文から共通の形式に変換して管理しています。このリポジトリにはデータを置かず、公開時に生成したものだけを Pages に載せます。
+
+## OGP 画像
+
+`scripts/og/og.svg` を直したら、Noto Sans JP の `NotoSansJP-Regular.otf` と `NotoSansJP-Bold.otf`（[noto-cjk](https://github.com/notofonts/noto-cjk) の `Sans/SubsetOTF/JP/`、SIL OFL）を置いたディレクトリを指定して作り直します。フォントはリポジトリに入れません。
+
+```sh
+OG_FONT_DIR=/path/to/fonts pnpm og   # public/og.png を書き出す
+```
+
+画像の URL は `index.html` に Pages の絶対 URL で書いています。
 
 ## License
 

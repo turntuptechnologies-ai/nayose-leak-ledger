@@ -38,6 +38,7 @@ pnpm build
 - `src/components/` 画面。「選ぶ」画面（Picker）と「結果」画面（Selected / Results / GraphDialog・Graph / Scenarios）の 2 つ。
 - `src/model/route.ts` 画面の切り替え。URL の `#/result` で結果画面、それ以外は選ぶ画面（ブラウザの戻るが効く）。
 - `fixtures/sample-incidents.json` 架空のサンプル。項目コードは leak-ledger の語彙と同じ。
+- `scripts/og/` OGP 画像。`og.svg` を直したら `OG_FONT_DIR=<Noto Sans JP の OTF を置いた場所> pnpm og` で `public/og.png` を作り直す（フォントはコミットしない）。
 
 ## 公開の流れ
 
