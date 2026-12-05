@@ -327,6 +327,15 @@ h3 {
 .text-input:hover {
   border-color: var(--gray-900);
 }
+/* 文字を打つ欄はクリックでもフォーカス枠が出るため、黄の枠ではなく青の枠と淡い輪にする（選んだカードの青にそろえる）。
+   透明の outline はハイコントラスト表示でフォーカスを見せるために残す */
+.text-input:focus-visible {
+  padding: 0 15px;
+  border: 2px solid var(--blue-900);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px rgb(0 23 193 / 18%);
+}
 input[type='checkbox'],
 input[type='radio'] {
   flex: none;
