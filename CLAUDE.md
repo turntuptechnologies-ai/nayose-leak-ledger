@@ -34,7 +34,7 @@ pnpm build
 - `src/model/nayose.ts` 名寄せの計算（突合キーでエッジ → Union-Find で連結成分 → 項目の和集合と悪用シナリオ）。`nayose.test.ts` でテストする。
 - `src/rules/join_keys.json` 突合キー（強い / 弱い、連絡先ラベルを見るか）。`src/rules/scenarios.json` 悪用シナリオの成立条件。
 - `src/model/types.ts` 画面用データ（incidents.json）の形。`scripts/build-data.ts` が作る。
-- `src/model/storage.ts` 選択と連絡先ラベルを localStorage にだけ保存する。
+- `src/model/storage.ts` 選択と連絡先ラベルを sessionStorage にだけ保存する（タブを閉じると消える）。localStorage は使わない（閉じても残り、同じオリジン＝組織の Pages 全体で共有されるため）。以前の localStorage の分は読み込み時に消す。
 - `src/components/` 画面。「選ぶ」画面（Picker）と「結果」画面（Selected / Results / GraphDialog・Graph / Scenarios）の 2 つ。
 - `src/model/route.ts` 画面の切り替え。URL の `#/result` で結果画面、それ以外は選ぶ画面（ブラウザの戻るが効く）。
 - `fixtures/sample-incidents.json` 架空のサンプル。項目コードは leak-ledger の語彙と同じ。

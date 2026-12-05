@@ -6,7 +6,7 @@ import { Selected } from './components/Selected.tsx';
 import { PICK_HASH, useRoute } from './model/route.ts';
 import { compute } from './model/nayose.ts';
 import { causeTags, formatDate } from './model/format.ts';
-import { type Saved, clear, EMPTY, load, save } from './model/storage.ts';
+import { type Saved, load, save } from './model/storage.ts';
 import type { SiteData, SiteIncident } from './model/types.ts';
 
 const REPO_URL = 'https://github.com/turntuptechnologies-ai/nayose-leak-ledger';
@@ -101,19 +101,7 @@ export default function App() {
           <p>
             各社の公表に基づいています{data && <>（{formatDate(data.generated_at)} 更新）</>}。実際に悪用されたかどうかは示しません。
           </p>
-          <p>
-            計算と保存はこのブラウザの中だけで行い、外部には送信しません。
-            <button
-              type="button"
-              className="text-button footer-clear"
-              onClick={() => {
-                clear();
-                setSaved(EMPTY);
-              }}
-            >
-              保存した選択を消す
-            </button>
-          </p>
+          <p>計算はこのブラウザの中だけで行い、外部には送信しません。選んだサービスは、このタブを閉じると消えます。</p>
           <div className="footer-bottom">
             <p className="copyright">© 2026 Turnt Up Technologies, Inc.</p>
             <a className="footer-github" href={REPO_URL} aria-label="ソースコード（GitHub）" title="ソースコード（GitHub）">
